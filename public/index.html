@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c10"><title>Vistora — Watch. Create. Share.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="brand" href="#" id="homeBrand"><span class="brand-mark">V</span><span>vistora</span></a>
+  <form class="search" id="searchForm"><input id="searchInput" placeholder="Search videos and creators" autocomplete="off"><button aria-label="Search">⌕</button></form>
+  <div class="top-actions"><button class="upload-top" id="openUpload">＋ <span>Create</span></button><button class="avatar" id="authButton">Sign in</button></div>
+</header>
+<div class="app-layout">
+<aside class="sidebar" id="sidebar">
+  <button class="side-link active" data-kind="all"><span>⌂</span> Home</button>
+  <button class="side-link" data-kind="short"><span>▷</span> Shorts</button>
+  <button class="side-link" data-kind="video"><span>▣</span> Videos</button>
+  <div class="side-divider"></div><div class="side-caption">YOUR SPACE</div>
+  <button class="side-link" id="myChannel"><span>◉</span> Your channel</button>
+  <button class="side-link" id="myUploads"><span>▤</span> Your videos</button>
+  <div class="side-divider"></div><p class="side-note">A place for every story.<br>Watch, create and share.</p>
+  <div class="side-footer">© 2026 Vistora</div>
+</aside>
+<main class="main">
+  <div class="chips"><button class="chip selected" data-kind="all">All</button><button class="chip" data-kind="video">Long videos</button><button class="chip" data-kind="short">Shorts</button></div>
+  <section class="hero" id="hero"><div><span class="eyebrow">YOUR NEXT FAVOURITE VIDEO</span><h1>Watch. Create.<br><em>Share your world.</em></h1><p>Discover videos, explore new creators and share what you love.</p><button id="heroUpload" class="primary">＋ Upload your first video</button></div><div class="hero-art"><div class="play-orb">▶</div><div class="floating-card fc-one">✦ &nbsp; Discover</div><div class="floating-card fc-two">▶ &nbsp; Create</div><div class="orbit"></div></div></section>
+  <div class="section-head"><div><h2 id="feedTitle">Explore videos</h2><p id="feedSubtitle">Fresh stories from the Vistora community</p></div><span class="live-dot">● LIVE FEED</span></div>
+  <div id="feed" class="video-grid"><div class="loading">Loading videos…</div></div>
+</main>
+</div>
+
+<div class="modal hidden" id="authModal"><div class="modal-card"><button class="close" data-close="authModal">×</button><div class="modal-logo">V</div><h2 id="authTitle">Welcome to Vistora</h2><p class="muted" id="authSubtitle">Sign in to like, comment and create.</p>
+<form id="authForm"><div id="nameField" class="field hidden"><label>Your name</label><input name="name" maxlength="50" placeholder="Your name"></div><div class="field"><label>Email</label><input name="email" type="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></div><button class="primary full" id="authSubmit">Sign in</button></form><p class="switch-auth"><span id="switchText">New to Vistora?</span> <button id="switchAuth">Create account</button></p></div></div>
+
+<div class="modal hidden" id="uploadModal"><div class="modal-card wide"><button class="close" data-close="uploadModal">×</button><span class="eyebrow">SHARE SOMETHING GREAT</span><h2>Upload a video</h2><p class="muted">Supported video formats. Keep uploads under 200 MB for this first version.</p>
+<form id="uploadForm"><div class="field"><label>Video title</label><input name="title" required maxlength="120" placeholder="Give your video a title"></div><div class="field"><label>Description</label><textarea name="description" rows="3" maxlength="5000" placeholder="What is this video about?"></textarea></div><div class="field"><label>Video type</label><select name="kind"><option value="video">Long video</option><option value="short">Short video (vertical)</option></select></div><div class="field"><label>Choose video file</label><input name="video" type="file" accept="video/*" required></div><div class="upload-progress hidden" id="uploadProgress">Uploading… please keep this page open.</div><button class="primary full" type="submit">Upload to Vistora</button></form></div></div>
+
+<div class="modal hidden" id="watchModal"><div class="watch-card"><button class="close watch-close" data-close="watchModal">×</button><div class="watch-player"><video id="player" controls playsinline></video></div><div class="watch-info"><h2 id="watchTitle"></h2><div class="watch-meta"><span id="watchCreator"></span><button class="outline-btn" id="subscribeBtn">Subscribe</button><button class="outline-btn" id="likeBtn">♡ <span id="likeCount">0</span></button></div><p id="watchDescription" class="muted"></p><h3>Comments</h3><form id="commentForm" class="comment-form"><input name="text" placeholder="Add a comment…" maxlength="1000" required><button class="primary">Post</button></form><div id="comments" class="comments"></div></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
